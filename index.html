@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="An interactive revenue cycle dashboard using synthetic claims data.">
+<title>Claims Denial Explorer</title>
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.mjs"></script>
+</head>
+<body>
+<main class="wrap">
+<header class="intro">
+  <p class="eyebrow">HEALTHCARE ANALYTICS / REVENUE CYCLE</p>
+  <h1>Claims Denial<br>Explorer<span>.</span></h1>
+  <p>Find where initial claim denials concentrate across payers and service lines. Scope a cohort, compare rates, and export the results for follow-up.</p>
+  <div class="demo">Synthetic data only · January to June 2026</div>
+</header>
+<section aria-labelledby="filter-heading" class="box filters">
+  <h2 id="filter-heading">Filter claims</h2>
+  <form id="filters">
+    <label>Submission month <select name="month" id="month"></select></label>
+    <label>Payer <select name="payer" id="payer"></select></label>
+    <label>Service line <select name="service" id="service"></select></label>
+    <button type="reset" class="outline">Reset filters</button>
+  </form>
+</section>
+<div id="results" role="status" class="results"></div>
+<section class="metrics" aria-label="Claims metrics">
+  <article class="box"><h2>Submitted claims</h2><output id="submitted">–</output><p>All claim records in scope</p></article>
+  <article class="box"><h2>Adjudicated claims</h2><output id="adjudicated">–</output><p>Initially paid or denied</p></article>
+  <article class="box"><h2>Initial denial rate</h2><output id="rate">–</output><p id="rate-note">Initial denials ÷ adjudicated claims</p></article>
+  <article class="box"><h2>Denied billed amount</h2><output id="amount">–</output><p>Billed charges, not lost revenue</p></article>
+</section>
+<div class="views">
+  <section class="box panel" aria-labelledby="reasons-heading">
+    <div class="section-top"><p class="eyebrow">DENIAL MIX</p><h2 id="reasons-heading">Reasons for denial</h2><p>Each denied claim has one primary reason. Bar length represents the share of denied claims.</p></div>
+    <div id="reasons"></div>
+  </section>
+  <section class="box panel" aria-labelledby="payers-heading">
+    <div class="section-top"><p class="eyebrow">PAYER COMPARISON</p><h2 id="payers-heading">Initial denials by payer</h2><p>Compare denial counts and rates. Pending claims are excluded from the rate denominator.</p></div>
+    <div class="table-wrap"><table>
+      <caption class="sr-only">Initial denials by payer for the selected claims</caption>
+      <thead><tr><th scope="col">Payer</th><th scope="col">Adjud.</th><th scope="col">Denied</th><th scope="col">Rate</th></tr></thead>
+      <tbody id="payers"></tbody>
+    </table></div>
+  </section>
+</div>
+<section class="box panel export" aria-labelledby="export-heading">
+  <div><h2 id="export-heading">Take the current view with you</h2><p>Download the matching synthetic claim records as a CSV, with one row per claim.</p></div>
+  <button type="button" id="export">Download filtered CSV</button>
+</section>
+<footer>Portfolio demonstration only. The dataset contains no patient information and does not represent any real payer, provider, or financial outcome.</footer>
+</main>
+</body>
+</html>
